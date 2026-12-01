@@ -15,6 +15,7 @@ public class VentanaLogin extends JFrame {
 	private JButton btnLogin;
 	private JButton btnRegistro;
 	private JButton btnCancelar;
+	
 
 	public VentanaLogin() {
 		setTitle("Iniciar Sesión");
@@ -50,21 +51,25 @@ public class VentanaLogin extends JFrame {
 		btnLogin.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				String usuario = txtUsuario.getText();
-				String password = new String(txtPassword.getPassword());
+			//	String usuario = txtUsuario.getText();
+			//	String password = new String(txtPassword.getPassword());
 
-				Usuario u = GestorUsuarios.validar(usuario, password);
+			//	Usuario u = GestorUsuarios.validar(usuario, password);
 
-				if (u == null) {
-					JOptionPane.showMessageDialog(null, "Usuario o contraseña incorrectos");
-				} else {
-					VentanaPrincipal principal = new VentanaPrincipal(u);
-					principal.setVisible(true);
-					dispose();
-				}
+			//	if (u == null) {
+			//		JOptionPane.showMessageDialog(null, "Usuario o contraseña incorrectos");
+			//	} else {
+			//		VentanaPrincipal principal = new VentanaPrincipal(u);
+			//		principal.setVisible(true);
+			//		dispose();
+			//	}
+
+				Usuario u = new Usuario("admin", "admin", "ADMIN");   //DESCOMENTAR LO DE ARRIBA
+				VentanaPrincipal principal = new VentanaPrincipal(u); //PARA TRABAJAR CON "VALIDAR
+				principal.setVisible(true);                           // Y ELIMINAR/COMENTAR ESTE
+				dispose();
 			}
 		});
-		
 		
 		btnRegistro.addActionListener(new ActionListener() {
 			@Override
