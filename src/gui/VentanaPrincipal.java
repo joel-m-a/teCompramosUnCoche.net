@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import domain.Usuario;
 
 public class VentanaPrincipal extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -16,7 +17,7 @@ public class VentanaPrincipal extends JFrame {
 	private JButton btnAdmin;
 	private JButton btnCerrarSesion;
 
-	public VentanaPrincipal() {
+	 public VentanaPrincipal(Usuario usuario) {
 		setTitle("Catálogo Principal");
 		setSize(700, 400);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -48,6 +49,10 @@ public class VentanaPrincipal extends JFrame {
 		panelBotones.add(btnCerrarSesion);
 
 		add(panelBotones, BorderLayout.SOUTH);
+
+		if (!usuario.rol.equals("ADMIN")) {
+			btnAdmin.setVisible(false);
+		}
 
 		btnFiltros.addActionListener(new ActionListener() {
 			@Override
