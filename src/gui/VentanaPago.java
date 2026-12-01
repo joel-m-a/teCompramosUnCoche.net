@@ -12,43 +12,45 @@ public class VentanaPago extends JFrame {
 	private JTextField txtCvv;
 	private JButton btnPagar;
 	private JButton btnCancelar;
+	private JLabel lblEstado;
+	private JProgressBar barra;
+	private Thread hiloPago;
 
 	public VentanaPago() {
 		setTitle("Pago");
 		setSize(400, 300);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
+		setLayout(new GridLayout(6, 2, 10, 10));
 
-		setLayout(new GridLayout(5, 2, 10, 10));
-
-		// metodo de pago
 		add(new JLabel("Método de pago:"));
 		String metodos[] = { "Tarjeta", "Transferencia" };
 		comboMetodo = new JComboBox<String>(metodos);
 		add(comboMetodo);
 
-		// titular
 		add(new JLabel("Titular:"));
 		txtTitular = new JTextField();
 		add(txtTitular);
 
-		// numero de tarjeta
 		add(new JLabel("Nº de tarjeta:"));
 		txtTarjeta = new JTextField();
 		add(txtTarjeta);
 
-		// cvv
 		add(new JLabel("CVV:"));
 		txtCvv = new JTextField();
 		add(txtCvv);
 
-		// botones
+		// estado de la simulación
+		lblEstado = new JLabel("");
+		barra = new JProgressBar(0, 100);
+		add(lblEstado);
+		add(barra);
+
 		btnCancelar = new JButton("Cancelar");
 		btnPagar = new JButton("Pagar");
 		add(btnCancelar);
 		add(btnPagar);
 
-		// eventos
 		btnCancelar.addActionListener(e -> dispose());
 
 		btnPagar.addActionListener(e -> {
@@ -59,16 +61,46 @@ public class VentanaPago extends JFrame {
 			} else if (comboMetodo.getSelectedItem().equals("Tarjeta") && txtCvv.getText().length() != 3) {
 				JOptionPane.showMessageDialog(this, "El CVV tiene que tener 3 números");
 			} else {
-				JOptionPane.showMessageDialog(this, "Pago realizado");
-				dispose();
+				btnPagar.setEnabled(false);
+				hiloPago = new Thread(() -> simularCompra());
+				hiloPago.start();
 			}
 		});
 	}
 
-	// main temporal
-	public static void main(String[] args) {
-		VentanaPago v = new VentanaPago();
-		v.setVisible(true);
+	private void simularCompra() {
+		try {
+			paso("Reservando coche...", 33);
+			paso("Procesando pago...", 66);
+			paso("Confirmando compra...", 100);
+
+			SwingUtilities.invokeLater(() -> {
+				if (isDisplayable()) {
+					JOptionPane.showMessageDialog(this, "Pago realizado");
+					dispose();
+				}
+			});
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt(); // compra cancelada
+		}
 	}
 
+	private void paso(String texto, int progreso) throws InterruptedException {
+		SwingUtilities.invokeLater(() -> lblEstado.setText(texto));
+		Thread.sleep(1500);
+		SwingUtilities.invokeLater(() -> barra.setValue(progreso));
+	}
+
+	@Override
+	public void dispose() {
+		if (hiloPago != null) {
+			hiloPago.interrupt();
+		}
+		super.dispose();
+	}
+
+	// main temporal
+	public static void main(String[] args) {
+		new VentanaPago().setVisible(true);
+	}
 }

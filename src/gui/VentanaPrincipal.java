@@ -65,7 +65,13 @@ public class VentanaPrincipal extends JFrame {
 		btnComprar.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				int fila = tablaCoches.getSelectedRow();
+				if (fila == -1) {
+					JOptionPane.showMessageDialog(VentanaPrincipal.this, "Selecciona un coche");
+					return;
+				}
 				VentanaPago vp = new VentanaPago();
+				vp.setTitle("Pago - " + modeloTabla.getValueAt(fila, 0));
 				vp.setVisible(true);
 			}
 		});
