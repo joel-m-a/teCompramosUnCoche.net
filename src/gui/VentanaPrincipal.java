@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import domain.Usuario;
+import domain.Coche;
+import domain.GestorCompras;
 
 public class VentanaPrincipal extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -18,6 +20,7 @@ public class VentanaPrincipal extends JFrame {
 	private JButton btnComprar;
 	private JButton btnAdmin;
 	private JButton btnCerrarSesion;
+	private JButton btnFavorito;
 
 	 public VentanaPrincipal(Usuario usuario) {
 		setTitle("Catálogo Principal");
@@ -44,11 +47,13 @@ public class VentanaPrincipal extends JFrame {
 		btnComprar = new JButton("Comprar Coche");
 		btnAdmin = new JButton("Panel Admin");
 		btnCerrarSesion = new JButton("Cerrar Sesión");
+		btnFavorito = new JButton("Favorito");
 
 		panelBotones.add(btnFiltros);
 		panelBotones.add(btnComprar);
 		panelBotones.add(btnAdmin);
 		panelBotones.add(btnCerrarSesion);
+		panelBotones.add(btnFavorito);
 
 		add(panelBotones, BorderLayout.SOUTH);
 
@@ -72,12 +77,25 @@ public class VentanaPrincipal extends JFrame {
 					JOptionPane.showMessageDialog(VentanaPrincipal.this, "Selecciona un coche");
 					return;
 				}
-				VentanaPago vp = new VentanaPago();
+				VentanaPago vp = new VentanaPago(usuario, cocheSeleccionado(fila));
 				vp.setTitle("Pago - " + modeloTabla.getValueAt(fila, 0));
 				vp.setVisible(true);
 			}
 		});
 
+		btnFavorito.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				int fila = tablaCoches.getSelectedRow();
+				if (fila == -1) {
+					JOptionPane.showMessageDialog(VentanaPrincipal.this, "Selecciona un coche");
+					return;
+				}
+				GestorCompras.anadirFavorito(usuario.usuario, cocheSeleccionado(fila));
+				JOptionPane.showMessageDialog(VentanaPrincipal.this, "Añadido a favoritos");
+			}
+		});
+		
 		btnAdmin.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
@@ -103,4 +121,11 @@ public class VentanaPrincipal extends JFrame {
 		 }
 		 
 	 }
+	 private Coche cocheSeleccionado(int fila) {
+			String marca = (String) modeloTabla.getValueAt(fila, 0);
+			int cv = (int) modeloTabla.getValueAt(fila, 1);
+			String color = (String) modeloTabla.getValueAt(fila, 2);
+			int anio = (int) modeloTabla.getValueAt(fila, 3);
+			return new Coche(marca, cv, color, anio);
+		}
 }

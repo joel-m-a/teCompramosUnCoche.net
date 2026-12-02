@@ -38,6 +38,25 @@ public class BaseDatos {
 				+ "color TEXT NOT NULL, "
 				+ "anio INTEGER NOT NULL"
 				+ ");";
+		
+		String sqlTablaFavoritos = "CREATE TABLE IF NOT EXISTS favoritos ("
+				+ "usuario TEXT NOT NULL, "
+				+ "marca TEXT NOT NULL, "
+				+ "cv INTEGER NOT NULL, "
+				+ "color TEXT NOT NULL, "
+				+ "anio INTEGER NOT NULL, "
+				+ "PRIMARY KEY (usuario, marca, cv, color, anio)"
+				+ ");";
+
+		String sqlTablaCompras = "CREATE TABLE IF NOT EXISTS compras ("
+				+ "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+				+ "usuario TEXT NOT NULL, "
+				+ "marca TEXT NOT NULL, "
+				+ "cv INTEGER NOT NULL, "
+				+ "color TEXT NOT NULL, "
+				+ "anio INTEGER NOT NULL, "
+				+ "fecha TEXT DEFAULT CURRENT_TIMESTAMP"
+				+ ");";
 
 		try (Connection conn = conectar();
 			 Statement stmt = conn.createStatement()) {
@@ -45,6 +64,8 @@ public class BaseDatos {
 			stmt.execute(sqlTablaUsuarios);
 			stmt.execute(sqlAdmin);
 			stmt.execute(sqlTablaCoches);
+			stmt.execute(sqlTablaFavoritos);
+			stmt.execute(sqlTablaCompras);
 
 			ResultSet rs = stmt.executeQuery("SELECT COUNT(*) AS total FROM coches");
 			if (rs.next() && rs.getInt("total") == 0) {

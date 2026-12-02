@@ -2,6 +2,9 @@ package gui;
 
 import java.awt.*;
 import javax.swing.*;
+import domain.Coche;
+import domain.GestorCompras;
+import domain.Usuario;
 
 public class VentanaPago extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -15,8 +18,12 @@ public class VentanaPago extends JFrame {
 	private JLabel lblEstado;
 	private JProgressBar barra;
 	private Thread hiloPago;
+	private Usuario usuario;
+	private Coche coche;
 
-	public VentanaPago() {
+	public VentanaPago(Usuario usuario, Coche coche) {
+		this.usuario = usuario;
+		this.coche = coche;
 		setTitle("Pago");
 		setSize(400, 300);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -74,6 +81,8 @@ public class VentanaPago extends JFrame {
 			paso("Procesando pago...", 66);
 			paso("Confirmando compra...", 100);
 
+			GestorCompras.guardarCompra(usuario.usuario, coche);
+
 			SwingUtilities.invokeLater(() -> {
 				if (isDisplayable()) {
 					JOptionPane.showMessageDialog(this, "Pago realizado");
@@ -99,8 +108,5 @@ public class VentanaPago extends JFrame {
 		super.dispose();
 	}
 
-	// main temporal
-	public static void main(String[] args) {
-		new VentanaPago().setVisible(true);
-	}
+	
 }
