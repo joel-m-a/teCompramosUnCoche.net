@@ -1,248 +1,196 @@
 package gui;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 
-import javax.swing.*;
+public class VentanaFiltros extends JFrame {
+	private static final long serialVersionUID = 1L;
 
-public class VentanaFiltros extends JFrame{
+	private VentanaPrincipal ventanaPrincipal;
+
 	private JComboBox<String> comboMarca;
-	private JComboBox<String> comboModelo;
-	private JTextField txtPrecioMax;
+	private JComboBox<String> comboColor;
 	private JTextField txtPotenciaMin;
-	private JTextField txtAnioMin;
-	private JRadioButton rbTodos;
-	private JRadioButton rbDisponible;
-	private JRadioButton rbReservado;
+	private JTextField txtAñoMin;
 	private JCheckBox chkRecursivo;
+
 	private JLabel lblEstado;
 	private JProgressBar barraProgreso;
 	private JButton btnBuscar;
 	private JButton btnLimpiar;
-	
-	public VentanaFiltros() {
-		
-		//Configuracion de la ventana
-		setTitle("TeVendemosUnCoche.Net - Filtros");
-		setSize(450, 450);
+
+	public VentanaFiltros(VentanaPrincipal ventanaPrincipal) {
+		this.ventanaPrincipal = ventanaPrincipal;
+
+		setTitle("Filtros de Búsqueda");
+		setSize(420, 380);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setLocationRelativeTo(null);
-		setLayout(new BorderLayout(10,10));
-		
-		//Panel central de filtros
-		JPanel panelFiltros= new JPanel();
-		panelFiltros.setLayout(new GridLayout(7,2,10,10));
-		panelFiltros.setBorder(BorderFactory.createEmptyBorder(15,15,10,15));
-		
-		//Filtro marca
+		setLocationRelativeTo(ventanaPrincipal);
+		setLayout(new BorderLayout(10, 10));
+
+		JPanel panelFiltros = new JPanel(new GridLayout(5, 2, 10, 10));
+		panelFiltros.setBorder(BorderFactory.createEmptyBorder(15, 15, 10, 15));
+
 		panelFiltros.add(new JLabel("Marca:"));
-		String[] marcas= {"Todas", "Ferrari", "Lamborghini", "Porsche", "Aston Martin"};
-		comboMarca= new JComboBox<>(marcas);
+		String[] marcas = { "Todas", "Ferrari", "Lamborghini", "Porsche", "Aston Martin" };
+		comboMarca = new JComboBox<>(marcas);
 		panelFiltros.add(comboMarca);
-		
-		//Filtro modelo
-		panelFiltros.add(new JLabel("Modelo:"));
-		comboModelo= new JComboBox<>(new String[] {"Todos"});
-		panelFiltros.add(comboModelo);
-		
-		//Filtro precio max
-		panelFiltros.add(new JLabel("Precio Máximo:"));
-		txtPrecioMax= new JTextField("500000");
-		panelFiltros.add(txtPrecioMax);
-		
-		//Filtro potencia minima
-		panelFiltros.add(new JLabel("Potencia Minima:"));
-		txtPotenciaMin= new JTextField("0");
+
+		panelFiltros.add(new JLabel("Color:"));
+		String[] colores = { "Todos", "Rojo", "Amarillo", "Negro", "Verde" };
+		comboColor = new JComboBox<>(colores);
+		panelFiltros.add(comboColor);
+
+		panelFiltros.add(new JLabel("Potencia Mínima (CV):"));
+		txtPotenciaMin = new JTextField("0");
 		panelFiltros.add(txtPotenciaMin);
-		
-		//Filtro año
+
 		panelFiltros.add(new JLabel("Año desde:"));
-		txtAnioMin= new JTextField("2020");
-		panelFiltros.add(txtAnioMin);
-		
-		//Filtro estado del vehiculo
-		panelFiltros.add(new JLabel("Estado:"));
-		JPanel panelRadios= new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
-		rbTodos= new JRadioButton("Todos", true);
-		rbDisponible= new JRadioButton("Disponible");
-		rbReservado= new JRadioButton("Reservado");
-		
-		ButtonGroup grupoEstado= new ButtonGroup();
-		grupoEstado.add(rbTodos);
-		grupoEstado.add(rbDisponible);
-		grupoEstado.add(rbReservado);
-		
-		panelRadios.add(rbTodos);
-		panelRadios.add(rbDisponible);
-		panelRadios.add(rbReservado);
-		panelFiltros.add(panelRadios);
-		
-		//TODO: IMPLEMENTACION FUTURA DE RECURSIVIDAD
-		panelFiltros.add(new JLabel("Presupuesto exacto"));
-		chkRecursivo= new JCheckBox("Calcular Combinaciones");
+		txtAñoMin = new JTextField("2020");
+		panelFiltros.add(txtAñoMin);
+
+		panelFiltros.add(new JLabel("Presupuesto exacto:"));
+		chkRecursivo = new JCheckBox("Calcular combinaciones");
 		panelFiltros.add(chkRecursivo);
-		
+
 		add(panelFiltros, BorderLayout.CENTER);
-		
-		//Panel inferior con Barra de Progreso (THREADS) y Botones
-		JPanel panelInferior= new JPanel();
-		panelInferior.setLayout(new GridLayout(3,1,5,5));
-		panelInferior.setBorder(BorderFactory.createEmptyBorder(0,15,15,15));
-		
-		lblEstado= new JLabel("Listo para filtrar el Catalogo.");
+
+		JPanel panelInferior = new JPanel(new GridLayout(3, 1, 5, 5));
+		panelInferior.setBorder(BorderFactory.createEmptyBorder(0, 15, 15, 15));
+
+		lblEstado = new JLabel("Listo para filtrar.", JLabel.CENTER);
 		panelInferior.add(lblEstado);
-		
-		barraProgreso= new JProgressBar(0,100);
-		// barraProgreso.setStringPainted(true); //se ve el porcentaje en la barra
+
+		barraProgreso = new JProgressBar(0, 100);
+		barraProgreso.setStringPainted(true);
 		panelInferior.add(barraProgreso);
-		
-		JPanel panelBotones= new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
-		btnLimpiar= new JButton("Limpiar");
-		btnBuscar= new JButton("Buscar");
+
+		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+		btnLimpiar = new JButton("Limpiar");
+		btnBuscar = new JButton("Buscar");
 		panelBotones.add(btnLimpiar);
 		panelBotones.add(btnBuscar);
 		panelInferior.add(panelBotones);
-		
+
 		add(panelInferior, BorderLayout.SOUTH);
-		
-		//====
-		//EVENTOS
-		//====
-		
-		//cambair modelos al elegir marca
-		comboMarca.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				actualizarModelos();
-				
-			}
-		});
-		
-		//boton limpiar
+
 		btnLimpiar.addActionListener(new ActionListener() {
-			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				limpiarCampos();
-				
+				comboMarca.setSelectedIndex(0);
+				comboColor.setSelectedIndex(0);
+				txtPotenciaMin.setText("0");
+				txtAñoMin.setText("2020");
+				chkRecursivo.setSelected(false);
+				barraProgreso.setValue(0);
+				lblEstado.setText("Filtros reiniciados.");
 			}
 		});
-		
-		//boton buscar (hilo)
+
 		btnBuscar.addActionListener(new ActionListener() {
-			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				iniciarBusqueda();
-				
+				iniciarBusquedaConHilo();
 			}
 		});
-		
 	}
-	//====
-	//METODOS
-	//====
-	
-	//actualizar combo
-	private void actualizarModelos() {
-		String marcaSeleccionada= (String) comboMarca.getSelectedItem();
-		comboModelo.removeAllItems();
-		comboModelo.addItem("Todos");
-		
-		if(marcaSeleccionada.equals("Ferrari")) {
-			comboModelo.addItem("Roma");
-			comboModelo.addItem("296 GTB");
-		}else if(marcaSeleccionada.equals("Lamborghini")) {
-			comboModelo.addItem("Huracán");
-			comboModelo.addItem("Urus");
-		}else if(marcaSeleccionada.equals("Porsche")) {
-			comboModelo.addItem("911 Turbo S");
-		}else if(marcaSeleccionada.equals("Aston Martin")) {
-			comboModelo.addItem("DB11");
-		}
-		
-	}
-	
-	//reiniciar campos
-	private void limpiarCampos() {
-		comboMarca.setSelectedIndex(0);
-		txtPrecioMax.setText("500000");
-		txtPotenciaMin.setText("0");
-		txtAnioMin.setText("2020");
-		chkRecursivo.setSelected(true);
-		barraProgreso.setValue(0);
-		lblEstado.setText("Filtros reiniciados");
-	}
-	
-	//busqueda con threads
-	private void iniciarBusqueda() {
-		double precioMax;
+
+	private void iniciarBusquedaConHilo() {
 		int potenciaMin;
-		int anioMin;
-		
+		int añoMin;
+
 		try {
-			precioMax= Double.parseDouble(txtPrecioMax.getText());
-			potenciaMin= Integer.parseInt(txtPotenciaMin.getText());
-			anioMin= Integer.parseInt(txtAnioMin.getText());
-			
-		}catch(NumberFormatException e){
-			JOptionPane.showMessageDialog(this, "Por favor, introduce sólo numeros válidos", "Error en los datos", JOptionPane.ERROR_MESSAGE);
-		return;
-			
+			potenciaMin = Integer.parseInt(txtPotenciaMin.getText());
+			añoMin = Integer.parseInt(txtAñoMin.getText());
+		} catch (NumberFormatException ex) {
+			JOptionPane.showMessageDialog(this, "Introduce números válidos en Potencia y Año.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return;
 		}
-		
-		//recogida del resto de valores
-		String marca= (String) comboMarca.getSelectedItem();
-		String modelo= (String) comboModelo.getSelectedItem();
-		String estado="Todos";
-		if(rbDisponible.isSelected()) {
-			estado="Disponible";
-		}else if(rbReservado.isSelected()) {
-			estado="Reservado";
-		}
-		
-		String filtroResumen= "Marca: " + marca + " | Modelo: " + modelo + 
-            "\nPrecio máx: " + precioMax + " € | Potencia mín: " + potenciaMin + " CV" +
-            "\nAño desde: " + anioMin + " | Estado: " + estado;
-		
-		//THREAD
-		Thread hiloBusqueda= new Thread(new Runnable() {
+
+		final String marcaSeleccionada = (String) comboMarca.getSelectedItem();
+		final String colorSeleccionado = (String) comboColor.getSelectedItem();
+
+		btnBuscar.setEnabled(false);
+		btnLimpiar.setEnabled(false);
+
+		Thread hiloBusqueda = new Thread(new Runnable() {
 			@Override
 			public void run() {
 				try {
-					//simulación de busqueda de 20% en 20%
-					for(int i=0;i<=100;i+=20) {
-						int progreso=i;
-						
+					for (int i = 0; i <= 100; i += 25) {
+						final int progreso = i;
 						SwingUtilities.invokeLater(new Runnable() {
 							@Override
 							public void run() {
 								barraProgreso.setValue(progreso);
-								lblEstado.setText("Accedediendo a la base de datos... "+progreso+"%");
+								lblEstado.setText("Filtrando catálogo... " + progreso + "%");
 							}
 						});
-						//Simulamos pausa de 0,5 segundos
-						Thread.sleep(500);
+						Thread.sleep(200);
 					}
+
+					ArrayList<Object[]> catalogo = new ArrayList<>();
+					catalogo.add(new Object[] { "Ferrari", 670, "Rojo", 2021 });
+					catalogo.add(new Object[] { "Lamborghini", 740, "Amarillo", 2022 });
+					catalogo.add(new Object[] { "Porsche", 520, "Negro", 2020 });
+					catalogo.add(new Object[] { "Aston Martin", 510, "Verde", 2023 });
+
+					final ArrayList<Object[]> resultados = new ArrayList<>();
+					for (Object[] c : catalogo) {
+						String cMarca = (String) c[0];
+						int cPotencia = (int) c[1];
+						String cColor = (String) c[2];
+						int cAño = (int) c[3];
+
+						boolean okMarca = marcaSeleccionada.equals("Todas") || cMarca.equals(marcaSeleccionada);
+						boolean okColor = colorSeleccionado.equals("Todos") || cColor.equals(colorSeleccionado);
+						boolean okPotencia = cPotencia >= potenciaMin;
+						boolean okAño = cAño >= añoMin;
+
+						if (okMarca && okColor && okPotencia && okAño) {
+							resultados.add(c);
+						}
+					}
+
 					SwingUtilities.invokeLater(new Runnable() {
 						@Override
 						public void run() {
-							lblEstado.setText("Búsqueda finalizada");
+							btnBuscar.setEnabled(true);
+							btnLimpiar.setEnabled(true);
+
+							if (ventanaPrincipal != null) {
+								ventanaPrincipal.actualizarTabla(resultados);
+								dispose();
+							}
 						}
 					});
-				}catch(InterruptedException e) {
-					e.printStackTrace();
+
+				} catch (InterruptedException ex) {
+					ex.printStackTrace();
 				}
 			}
 		});
+
 		hiloBusqueda.start();
 	}
-	
-	public static void main(String[] args) {
-		VentanaFiltros v= new VentanaFiltros();
-		v.setVisible(true);
-	}
 
+	public static void main(String[] args) {
+		new VentanaFiltros(null).setVisible(true);
+	}
 }

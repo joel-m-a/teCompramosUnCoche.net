@@ -3,6 +3,8 @@ package gui;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import domain.Usuario;
@@ -57,7 +59,7 @@ public class VentanaPrincipal extends JFrame {
 		btnFiltros.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				VentanaFiltros vf = new VentanaFiltros();
+				VentanaFiltros vf = new VentanaFiltros(VentanaPrincipal.this);
 				vf.setVisible(true);
 			}
 		});
@@ -93,4 +95,12 @@ public class VentanaPrincipal extends JFrame {
 			}
 		});
 	}
+	 //metodo para llamar a la ventana de los filtros para actualizar la tabla
+	 public void actualizarTabla(ArrayList<Object[]> cochesFiltrados) {
+		 modeloTabla.setRowCount(0);
+		 for(Object[] coche:cochesFiltrados) {
+			 modeloTabla.addRow(coche);
+		 }
+		 
+	 }
 }
