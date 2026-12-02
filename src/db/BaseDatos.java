@@ -12,8 +12,14 @@ public class BaseDatos {
 	private static final String URL = "jdbc:sqlite:concesionario.db";
 
 	public static Connection conectar() throws SQLException {
-		return DriverManager.getConnection(URL);
+	    try {
+	        Class.forName("org.sqlite.JDBC");
+	    } catch (ClassNotFoundException e) {
+	        throw new SQLException("No se encontró la clase del driver SQLite", e);
+	    }
+	    return DriverManager.getConnection(URL);
 	}
+
 
 	public static void inicializarBD() {
 		String sqlTablaUsuarios = "CREATE TABLE IF NOT EXISTS usuarios ("

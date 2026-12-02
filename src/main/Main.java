@@ -1,16 +1,14 @@
 package main;
 
-import domain.GestorUsuarios;
-import domain.Usuario;
+import db.BaseDatos;
 import gui.VentanaLogin;
 
 public class Main {
 
 	public static void main(String[] args) {
-		// usuario administrador de prueba
-		GestorUsuarios.registrar(new Usuario("admin", "admin", "ADMIN"));
+		BaseDatos.inicializarBD();
 
-		VentanaLogin login = new VentanaLogin();
-		login.setVisible(true);
+		VentanaLogin ventanaLogin = new VentanaLogin();
+		ventanaLogin.setVisible(true);
 	}
 }
