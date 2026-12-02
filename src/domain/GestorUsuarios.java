@@ -5,6 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import db.BaseDatos;
+
 public class GestorUsuarios {
 	static {
 		BaseDatos.inicializarBD();
