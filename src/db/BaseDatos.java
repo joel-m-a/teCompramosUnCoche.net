@@ -285,4 +285,31 @@ public class BaseDatos {
 		}
 		return lista;
 	}
+	public static ArrayList<Coche> obtenerCochesPorModelo(String marca) {
+		ArrayList<Coche> lista = new ArrayList<>();
+		String sql = "SELECT id, marca, cv, color, anio, precio FROM coches WHERE marca = ?";
+
+		try (Connection conn = conectar();
+			 PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+			pstmt.setString(1, marca);
+
+			try (ResultSet rs = pstmt.executeQuery()) {
+				while (rs.next()) {
+					Coche c = new Coche(
+						rs.getInt("id"),
+						rs.getString("marca"),
+						rs.getInt("cv"),
+						rs.getString("color"),
+						rs.getInt("anio"),
+						rs.getDouble("precio")
+					);
+					lista.add(c);
+				}
+			}
+		} catch (SQLException e) {
+			System.err.println("Error al obtener colores del modelo: " + e.getMessage());
+		}
+		return lista;
+	}
 }
