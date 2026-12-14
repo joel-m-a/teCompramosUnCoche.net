@@ -77,8 +77,13 @@ public class BaseDatos {
 				String sqlInsertCoches = "INSERT INTO coches (marca, cv, color, anio, precio) VALUES "
 
 						+ "('Ferrari 488 GTB', 670, 'Rojo', 2021, 240000),"
+						+ "('Ferrari 488 GTB', 670, 'Amarillo', 2021, 242000),"
+						+ "('Ferrari 488 GTB', 670, 'Blanco', 2021, 239000),"
 						+ "('Ferrari 812 Superfast', 800, 'Amarillo', 2023, 350000),"
 						+ "('Ferrari Roma', 620, 'Negro', 2020, 210000),"
+						+ "('Ferrari Roma', 620, 'Rojo', 2022, 225000),"
+						+ "('Ferrari Roma', 620, 'Blanco', 2021, 218000),"
+						+ "('Ferrari Roma', 620, 'Rojo', 2022, 225000),"
 						+ "('Ferrari F8 Tributo', 720, 'Rojo', 2022, 280000),"
 						+ "('Ferrari 296 GTB', 830, 'Gris', 2024, 390000),"
 						+ "('Ferrari SF90 Stradale', 1000, 'Rojo', 2023, 480000),"
@@ -94,10 +99,13 @@ public class BaseDatos {
 
 						+ "('Lamborghini Aventador S', 740, 'Amarillo', 2022, 320000),"
 						+ "('Lamborghini Huracán EVO', 640, 'Verde', 2021, 245000),"
+						+ "('Lamborghini Huracán EVO', 640, 'Naranja', 2022, 250000),"
+						+ "('Lamborghini Huracán EVO', 640, 'Negro', 2021, 243000),"
 						+ "('Lamborghini Aventador SVJ', 770, 'Naranja', 2024, 410000),"
 						+ "('Lamborghini Huracán LP 610-4', 610, 'Blanco', 2020, 215000),"
 						+ "('Lamborghini Aventador Ultimae', 780, 'Negro', 2023, 380000),"
 						+ "('Lamborghini Revuelto', 1015, 'Naranja', 2024, 520000),"
+						+ "('Lamborghini Urus', 650, 'Gris', 2022, 260000),"
 						+ "('Lamborghini Urus', 650, 'Gris', 2022, 260000),"
 						+ "('Lamborghini Aventador LP 700-4', 700, 'Rojo', 2019, 275000),"
 						+ "('Lamborghini Huracán STO', 640, 'Azul', 2021, 240000),"
@@ -110,8 +118,11 @@ public class BaseDatos {
 
 						+ "('Porsche 911 GT3 RS (991)', 520, 'Negro', 2020, 145000),"
 						+ "('Porsche 911 Turbo S', 650, 'Blanco', 2023, 235000),"
+						+ "('Porsche 911 Turbo S', 650, 'Negro', 2023, 237000),"
+						+ "('Porsche 911 Turbo S', 650, 'Azul', 2024, 242000),"
 						+ "('Porsche 911 Carrera S', 450, 'Azul', 2021, 130000),"
 						+ "('Porsche 911 GT3', 510, 'Verde', 2022, 185000),"
+						+ "('Porsche 911 GT3', 510, 'Amarillo', 2022, 187000),"
 						+ "('Porsche 911 GT3 RS', 525, 'Plata', 2024, 250000),"
 						+ "('Porsche 911 Carrera', 385, 'Rojo', 2020, 110000),"
 						+ "('Porsche 911 Carrera GTS', 480, 'Gris', 2022, 155000),"
@@ -125,6 +136,7 @@ public class BaseDatos {
 						+ "('Porsche 918 Spyder', 887, 'Plata', 2018, 950000),"
 
 						+ "('Aston Martin Vantage', 510, 'Verde', 2023, 190000),"
+						+ "('Aston Martin Vantage', 510, 'Gris', 2023, 192000),"
 						+ "('Aston Martin DBS Superleggera', 725, 'Gris', 2022, 285000),"
 						+ "('Aston Martin DB11 AMR', 639, 'Negro', 2021, 210000),"
 						+ "('Aston Martin DBX707', 707, 'Plata', 2023, 250000),"
@@ -138,6 +150,7 @@ public class BaseDatos {
 						+ "('Aston Martin Valkyrie', 1155, 'Verde', 2023, 1500000),"
 
 						+ "('McLaren 720S', 720, 'Naranja', 2021, 260000),"
+						+ "('McLaren 720S', 720, 'Negro', 2021, 262000),"
 						+ "('McLaren 765LT', 765, 'Gris', 2022, 340000),"
 						+ "('McLaren Artura', 680, 'Azul', 2023, 255000),"
 						+ "('McLaren GT', 620, 'Blanco', 2021, 220000),"
@@ -149,6 +162,7 @@ public class BaseDatos {
 						+ "('McLaren Speedtail', 1050, 'Plata', 2021, 1100000),"
 
 						+ "('Audi RS6 Avant', 600, 'Gris', 2022, 135000),"
+						+ "('Audi RS6 Avant', 600, 'Negro', 2022, 136000),"
 						+ "('Audi R8 V10 Performance', 620, 'Azul', 2023, 195000),"
 						+ "('Audi RS5 Coupé', 450, 'Rojo', 2021, 95000),"
 						+ "('Audi RS3 Sportback', 400, 'Negro', 2022, 75000),"
@@ -160,6 +174,8 @@ public class BaseDatos {
 						+ "('Audi S3', 310, 'Azul', 2022, 55000),"
 
 						+ "('BMW M3 Competition', 510, 'Azul', 2023, 115000),"
+						+ "('BMW M3 Competition', 510, 'Negro', 2023, 116000),"
+						+ "('BMW M3 Competition', 510, 'Rojo', 2024, 119000),"
 						+ "('BMW M5 Competition', 625, 'Negro', 2022, 145000),"
 						+ "('BMW M2', 460, 'Rojo', 2023, 95000),"
 						+ "('BMW M4 CS', 550, 'Gris', 2024, 130000),"
@@ -171,6 +187,7 @@ public class BaseDatos {
 						+ "('BMW M4', 480, 'Azul', 2024, 110000),"
 
 						+ "('Mercedes-AMG GT R', 585, 'Plata', 2021, 185000),"
+						+ "('Mercedes-AMG GT R', 585, 'Verde', 2021, 188000),"
 						+ "('Mercedes-AMG GT Black Series', 730, 'Gris', 2022, 310000),"
 						+ "('Mercedes-AMG A 45 S', 421, 'Amarillo', 2023, 75000),"
 						+ "('Mercedes-AMG GT 63 S', 639, 'Negro', 2022, 190000),"
@@ -203,6 +220,7 @@ public class BaseDatos {
 						+ "('Lexus LC 500', 477, 'Azul', 2022, 105000),"
 						+ "('Lexus LFA', 560, 'Amarillo', 2019, 320000),"
 
+						+ "('Bugatti Chiron', 1500, 'Azul', 2020, 2500000),"
 						+ "('Bugatti Chiron', 1500, 'Azul', 2020, 2500000),"
 						+ "('Bugatti Chiron Super Sport', 1600, 'Negro', 2023, 3200000),"
 						+ "('Koenigsegg Jesko', 1600, 'Blanco', 2022, 2900000),"
