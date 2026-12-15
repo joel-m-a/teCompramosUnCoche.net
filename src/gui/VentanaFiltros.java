@@ -117,6 +117,9 @@ public class VentanaFiltros extends JFrame {
 		lblValorPrecio.setForeground(new Color(33, 97, 178));
 
 		sliderPrecio = new JSlider(0, 3500000, 3500000);
+		sliderPrecio.setMinorTickSpacing(5000);
+		sliderPrecio.setSnapToTicks(true);
+
 		sliderPrecio.setBackground(new Color(245, 247, 250));
 		sliderPrecio.setMajorTickSpacing(500000);
 		sliderPrecio.setPaintTicks(true);
